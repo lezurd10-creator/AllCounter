@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AllCounter — Что нужно посчитать?</title>
+    <meta
+      name="description"
+      content="AllCounter — современный сайт с калькуляторами: финансы, здоровье, строительство, конвертеры, IT, транспорт и многое другое."
+    />
+    <link rel="canonical" href="https://allcounter.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="AllCounter — Что нужно посчитать?" />
+    <meta
+      property="og:description"
+      content="Универсальные онлайн-калькуляторы и конвертеры с live-preview."
+    />
+    <meta property="og:url" content="https://allcounter.com/" />
+    <meta property="og:site_name" content="AllCounter" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AllCounter — Что нужно посчитать?" />
+    <meta
+      name="twitter:description"
+      content="Онлайн-калькуляторы по всем категориям: от ипотеки до IT и конвертеров."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar glass">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <strong>AllCounter</strong>
+        </div>
+        <button id="themeToggle" class="theme-btn" aria-label="Переключить тему">
+          <span class="theme-label-light">Paper White</span>
+          <span class="theme-label-dark">OLED Black</span>
+        </button>
+      </header>
+
+      <main class="layout">
+        <section class="hero">
+          <p class="hero-title">Что нужно посчитать?</p>
+          <label class="search-box glass" for="globalSearch">
+            <span class="search-icon">⌘K</span>
+            <input
+              id="globalSearch"
+              type="search"
+              placeholder="Например: ипотека, BMI, BTC, VAT..."
+              autocomplete="off"
+            />
+          </label>
+        </section>
+
+        <section>
+          <div class="section-head">
+            <h2>Категории</h2>
+            <p>Полная карта калькуляторов и конвертеров</p>
+          </div>
+          <div id="categoryGrid" class="bento-grid"></div>
+        </section>
+
+        <section>
+          <div class="section-head">
+            <h2>Быстрый доступ</h2>
+            <p>Закреплённые инструменты</p>
+          </div>
+          <div id="quickAccess" class="quick-grid"></div>
+        </section>
+
+        <section class="calculator-card glass">
+          <div class="section-head">
+            <h2>Интерфейс калькулятора</h2>
+            <p>Live Preview без кнопки «Рассчитать»</p>
+          </div>
+          <div class="calc-layout">
+            <aside class="calc-left">
+              <div class="picker-block">
+                <label for="calculatorSelect">Выберите калькулятор</label>
+                <select id="calculatorSelect"></select>
+              </div>
+              <form id="dynamicForm" class="form-block"></form>
+            </aside>
+
+            <aside class="calc-right">
+              <div id="resultBlock" class="result-block"></div>
+              <canvas id="mortgageChart" width="480" height="180"></canvas>
+              <div id="bmiScale" class="bmi-scale hidden">
+                <div class="bmi-pointer"></div>
+              </div>
+              <div id="cubeView" class="cube-wrap hidden">
+                <div class="cube">
+                  <span class="face front"></span>
+                  <span class="face back"></span>
+                  <span class="face right"></span>
+                  <span class="face left"></span>
+                  <span class="face top"></span>
+                  <span class="face bottom"></span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>

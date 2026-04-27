@@ -1,0 +1,363 @@
+:root {
+  --bg: #eef1f5;
+  --surface: rgba(255, 255, 255, 0.86);
+  --text: #0f172a;
+  --muted: #475569;
+  --line: rgba(15, 23, 42, 0.12);
+  --accent: #1677ff;
+  --accent-alt: #39ff88;
+  --shadow: 0 10px 40px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="dark"] {
+  --bg: #000000;
+  --surface: rgba(18, 18, 18, 0.9);
+  --text: #f8fafc;
+  --muted: #a3b0c2;
+  --line: rgba(203, 213, 225, 0.2);
+  --accent: #3b82f6;
+  --accent-alt: #3dff91;
+  --shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at 10% 0%, rgba(22, 119, 255, 0.12), transparent 35%),
+    var(--bg);
+  color: var(--text);
+}
+
+.app-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.glass {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+  border-radius: 18px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(120deg, var(--accent), var(--accent-alt));
+}
+
+.theme-btn {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.theme-label-dark {
+  display: none;
+}
+
+[data-theme="dark"] .theme-label-light {
+  display: none;
+}
+
+[data-theme="dark"] .theme-label-dark {
+  display: inline;
+}
+
+.layout {
+  display: grid;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.hero {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2vw + 1rem, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.search-box {
+  width: min(980px, 100%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+}
+
+.search-box input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.08rem;
+}
+
+.search-icon {
+  font-size: 0.9rem;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 4px 8px;
+}
+
+.section-head h2 {
+  margin: 0 0 4px;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.bento-grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.tile {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  background: var(--surface);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tile:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in oklab, var(--accent), var(--line) 50%);
+  box-shadow: 0 10px 30px rgba(22, 119, 255, 0.12);
+}
+
+.tile h3 {
+  margin: 10px 0 6px;
+  font-size: 1rem;
+}
+
+.tile p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.quick-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  background: var(--surface);
+}
+
+.quick-card strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.quick-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.calculator-card {
+  padding: 18px;
+}
+
+.calc-layout {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.calc-left,
+.calc-right {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.picker-block {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.picker-block label {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.picker-block select {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: transparent;
+  color: var(--text);
+}
+
+.form-block {
+  display: grid;
+  gap: 10px;
+}
+
+.form-block label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.form-block input {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: transparent;
+  color: var(--text);
+}
+
+.result-block {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+}
+
+.result-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}
+
+#mortgageChart {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.bmi-scale {
+  position: relative;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: linear-gradient(
+    90deg,
+    #3b82f6 0%,
+    #22c55e 35%,
+    #eab308 70%,
+    #ef4444 100%
+  );
+}
+
+.bmi-pointer {
+  position: absolute;
+  top: -4px;
+  width: 10px;
+  height: 36px;
+  background: #ffffff;
+  border: 2px solid #0f172a;
+  border-radius: 999px;
+  transform: translateX(-50%);
+}
+
+.cube-wrap {
+  perspective: 680px;
+  display: grid;
+  place-items: center;
+  min-height: 200px;
+}
+
+.cube {
+  --size: 88px;
+  width: var(--size);
+  height: var(--size);
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(-25deg) rotateY(35deg);
+  transition: transform 0.3s ease;
+}
+
+.cube:hover {
+  transform: rotateX(-25deg) rotateY(385deg);
+}
+
+.face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: linear-gradient(
+    120deg,
+    color-mix(in oklab, var(--accent), #ffffff 15%),
+    color-mix(in oklab, var(--accent-alt), #ffffff 15%)
+  );
+}
+
+.front {
+  transform: translateZ(calc(var(--size) / 2));
+}
+.back {
+  transform: rotateY(180deg) translateZ(calc(var(--size) / 2));
+}
+.right {
+  transform: rotateY(90deg) translateZ(calc(var(--size) / 2));
+}
+.left {
+  transform: rotateY(-90deg) translateZ(calc(var(--size) / 2));
+}
+.top {
+  transform: rotateX(90deg) translateZ(calc(var(--size) / 2));
+}
+.bottom {
+  transform: rotateX(-90deg) translateZ(calc(var(--size) / 2));
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .calc-layout {
+    grid-template-columns: 1fr;
+  }
+}
